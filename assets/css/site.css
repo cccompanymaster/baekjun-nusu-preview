@@ -13,6 +13,7 @@
   --pipe: #2457c5;
   --signal: #ff6b1a;
   --water: #e7eef9;
+  --kakao: #fee500;      /* 카카오톡 버튼에만 */
 
   --font: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --step--1: 0.875rem;   /* 14 */
@@ -56,7 +57,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 h1, h2, h3 { text-wrap: balance; }
 html { -webkit-tap-highlight-color: rgba(36, 87, 197, .15); }
 a, button, summary, label, select { touch-action: manipulation; }
-@media (max-width: 999px) { html { scroll-padding-bottom: 88px; } }
+html { scroll-padding-bottom: 96px; } /* 하단 배너 높이 */
 
 .wrap { width: 100%; max-width: calc(var(--wrap) + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
 
@@ -351,17 +352,54 @@ a, button, summary, label, select { touch-action: manipulation; }
 .ftr nav { display: flex; gap: 18px; flex-wrap: wrap; }
 .ftr nav a { min-height: 44px; display: inline-flex; align-items: center; }
 @media (min-width: 900px) {
-  .ftr { padding-bottom: 48px; }
+  .ftr { padding-bottom: 128px; }
   .ftr__grid { grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); }
   .ftr__brand { grid-column: 1 / span 4; }
   .ftr__info { grid-column: 5 / span 5; }
   .ftr nav { grid-column: 10 / span 3; justify-content: flex-end; align-self: start; }
 }
 
-/* ---------- 모바일 하단 고정 바 ---------- */
-.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; padding: 8px var(--gutter) calc(8px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--rule); }
-.dock .btn { min-height: 52px; padding: 0 10px; font-size: var(--step-0); }
-@media (min-width: 1000px) { .dock { display: none; } }
+/* ---------- 하단 가로 배너 (전화 연결) ---------- */
+.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 8px var(--gutter) calc(8px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1.5px solid var(--ink); }
+.dock .btn { min-height: 52px; padding: 0 12px; font-size: var(--step-0); white-space: nowrap; }
+.dock__text, .dock__num { display: none; }
+@media (min-width: 600px) { .dock__num { display: inline; } }
+@media (min-width: 1000px) {
+  .dock { grid-template-columns: 1fr auto auto; align-items: center; gap: 12px; padding: 12px max(var(--gutter), calc((100% - var(--wrap)) / 2)); }
+  .dock__text { display: block; font-size: var(--step-0); line-height: 1.5; }
+  .dock__text span { color: var(--ink-2); }
+  .dock .btn { padding: 0 22px; }
+}
+
+/* ---------- 오른쪽 고정 버튼 (카카오톡, 전화) ---------- */
+.side { position: fixed; right: 12px; bottom: calc(82px + env(safe-area-inset-bottom)); z-index: 30; display: grid; gap: 8px; justify-items: end; }
+.side__btn {
+  display: grid; place-content: center; justify-items: center; gap: 4px; width: 58px; height: 58px; padding: 0;
+  border: 1.5px solid var(--ink); border-radius: var(--radius); color: var(--ink);
+  font: 700 12px/1.2 var(--font); text-decoration: none; cursor: pointer;
+}
+.side__btn svg { width: 22px; height: 22px; }
+.side__btn--kakao { background: var(--kakao); }
+.side__btn--kakao:hover { background: #ffec4d; }
+.side__btn--call { background: var(--signal); }
+.side__btn--call:hover { background: #ff8340; }
+.side__msg { max-width: min(260px, calc(100vw - 24px)); padding: 10px 14px; background: var(--ink); color: #fff; border-radius: var(--radius); font-size: var(--step--1); line-height: 1.5; }
+.side__msg:empty { padding: 0; }
+/* 데스크톱: 세로 가운데. 본문 옆 여백이 좁은 1000~1399px은 화면 끝에 붙여 본문을 덜 가림 */
+@media (min-width: 1000px) {
+  .side { right: 0; top: 50%; bottom: auto; transform: translateY(-50%); }
+  .side__btn { width: 60px; height: 64px; border-right: 0; border-radius: var(--radius) 0 0 var(--radius); }
+  .side__btn svg { width: 24px; height: 24px; }
+  .side__msg { position: absolute; right: 72px; top: 0; width: max-content; }
+}
+@media (min-width: 1400px) {
+  .side { right: 16px; }
+  .side__btn { width: 76px; height: 72px; border-right: 1.5px solid var(--ink); border-radius: var(--radius); font-size: 13px; }
+  .side__btn svg { width: 26px; height: 26px; }
+  .side__msg { right: 88px; }
+}
+/* 좁은 화면에서 신청서를 쓰는 동안에는 입력칸을 가리지 않게 숨김 */
+@media (max-width: 999px) { body:has(.form :focus) .side { display: none; } }
 
 /* ---------- 단 한 번의 등장 연출: 단면도 배관이 그려짐 ---------- */
 @media (prefers-reduced-motion: no-preference) {

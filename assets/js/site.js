@@ -39,6 +39,18 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); } });
   }
 
+  /* ---------- 카카오톡 주소가 아직 없을 때의 안내 (CONFIG kakao_url을 채우면 링크로 바뀌어 쓰이지 않음) ---------- */
+  var kakao = document.querySelector('[data-kakao-pending]');
+  var kakaoMsg = document.querySelector('.side__msg');
+  if (kakao && kakaoMsg) {
+    var kakaoTimer;
+    kakao.addEventListener('click', function () {
+      kakaoMsg.textContent = '카카오톡 상담은 준비 중입니다. 전화로 문의해 주세요.';
+      clearTimeout(kakaoTimer);
+      kakaoTimer = setTimeout(function () { kakaoMsg.textContent = ''; }, 5000);
+    });
+  }
+
   /* ---------- 2) 단면도 증상 선택 ---------- */
   var dataEl = document.getElementById('symptom-data');
   var DATA = dataEl ? JSON.parse(dataEl.textContent) : {};
