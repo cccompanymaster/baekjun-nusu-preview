@@ -211,6 +211,16 @@ html { scroll-padding-bottom: 96px; } /* 하단 배너 높이 */
   .promises li + li { padding-left: 24px; border-left: 1px solid var(--rule); }
 }
 
+/* ---------- 현장 사진·영상 (업체 제공) ---------- */
+.field-media { display: grid; gap: 20px; border-top: 1.5px solid var(--ink); padding-top: 24px; }
+.field-media figure { min-width: 0; }
+.field-media video, .field-media img { display: block; width: 100%; height: auto; background: var(--panel); }
+.field-media video { aspect-ratio: 16 / 9; }
+.field-media img { aspect-ratio: 800 / 727; object-fit: cover; }
+.field-media figcaption { margin-top: 6px; font-size: var(--step--1); line-height: 1.5; color: var(--ink-2); }
+/* 700px부터 영상과 사진을 같은 높이로 나란히 (16:9 영상, 1.1:1 사진) */
+@media (min-width: 700px) { .field-media { grid-template-columns: 1.778fr 1.1fr; column-gap: var(--gap); } }
+
 /* ---------- 증상별 안내 ---------- */
 .symptom { display: grid; gap: 18px; padding: 28px 0; border-top: 1px solid var(--rule); scroll-margin-top: calc(var(--header-h) + 16px); }
 .symptom:first-child { border-top: 1.5px solid var(--ink); }
@@ -346,6 +356,7 @@ html { scroll-padding-bottom: 96px; } /* 하단 배너 높이 */
 .ftr { border-top: 1.5px solid var(--ink); padding: 40px 0 120px; font-size: var(--step--1); color: var(--ink-2); }
 .ftr__grid { display: grid; gap: 20px; }
 .ftr strong { color: var(--ink); font-size: var(--step-0); }
+.ftr__logo { width: 96px; height: 96px; margin-bottom: 12px; border-radius: var(--radius); }
 .ftr dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; }
 .ftr dt { color: var(--ink-2); }
 .ftr dd { color: var(--ink); }
