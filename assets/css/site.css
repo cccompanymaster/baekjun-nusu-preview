@@ -286,6 +286,17 @@ html { scroll-padding-bottom: 96px; } /* 하단 배너 높이 */
   .flow li::after { top: 0; }
 }
 
+/* ---------- 다루는 일: 누수 말고 함께 하는 일 (하수구 고압세척, 누수 피해 복구) ---------- */
+.works { display: grid; margin-top: 40px; border-top: 1.5px solid var(--ink); }
+.works > div { padding: 20px 0; border-bottom: 1px solid var(--rule); }
+.works h3 { font-size: var(--step-1); }
+.works p { margin-top: 6px; color: var(--ink-2); font-size: var(--step--1); line-height: 1.7; }
+@media (min-width: 760px) {
+  .works { grid-template-columns: repeat(2, 1fr); }
+  .works > div { padding: 22px 20px 26px 0; border-bottom: 0; }
+  .works > div + div { padding-left: 20px; border-left: 1px solid var(--rule); }
+}
+
 /* ---------- 비용 ---------- */
 .costs { display: grid; border-top: 1.5px solid var(--ink); }
 .costs > div { padding: 20px 0; border-bottom: 1px solid var(--rule); }
@@ -346,9 +357,14 @@ html { scroll-padding-bottom: 96px; } /* 하단 배너 높이 */
 .form .btn { width: 100%; margin-top: 22px; }
 .form__status { margin-top: 12px; font-size: var(--step--1); min-height: 1.6em; }
 .form__status.is-error { color: #b42318; font-weight: 700; }
+/* 상담 신청을 전화로 받는 동안 신청서 자리에 두는 안내 (신청서는 build_site.py consult_form()에 보관) */
+.call-guide { background: var(--paper); border: 1.5px solid var(--ink); padding: 24px 20px; }
+.call-guide h3 { font-size: var(--step-1); }
+.call-guide > p { margin-top: 4px; font-size: var(--step--1); color: var(--ink-2); }
+.call-guide .checks li:last-child { border-bottom: 0; padding-bottom: 0; }
 @media (min-width: 900px) {
   .consult .sec__body { display: grid; grid-template-columns: 1fr; }
-  .form { padding: 32px 32px; }
+  .form, .call-guide { padding: 32px 32px; }
   .form__row { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
 }
 

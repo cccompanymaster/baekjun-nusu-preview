@@ -1,6 +1,7 @@
 /* 누수탐지 사이트 — site.js (의존성 없음)
  * 1) 모바일 메뉴  2) 단면도 증상 선택  3) '신청서에 담기'  4) 상담 신청서 검증·전송
  * 5) 유입 경로 기록(광고 키워드를 신청서에 함께 보냄)  6) 전화·문자 클릭 측정 훅
+ * 2026-12-04부터 상담 신청은 전화로 받아 페이지에 신청서가 없습니다. 3)·4)는 신청서가 있을 때만 동작합니다.
  */
 (function () {
   'use strict';
@@ -72,7 +73,7 @@
     panelC.innerHTML = '';
     d.causes.forEach(function (c) { var li = document.createElement('li'); li.textContent = c; panelC.appendChild(li); });
     panelF.textContent = d.first;
-    panelForm.setAttribute('data-issue', key);
+    if (panelForm) panelForm.setAttribute('data-issue', key); // 신청서를 쓸 때만 있음
     panelMore.setAttribute('href', '#s-' + key);
     document.querySelectorAll('.picks button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.key === key ? 'true' : 'false'); });
     document.querySelectorAll('.spot').forEach(function (s) { if (s.dataset.key === key) s.setAttribute('aria-current', 'true'); else s.removeAttribute('aria-current'); });
