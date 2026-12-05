@@ -318,7 +318,7 @@ def index_html(entries: list[dict]) -> str:
 
 
 def write_sitemap(entries: list[dict]) -> None:
-    urls = ["/", "/privacy.html", "/columns/"] + [f'/columns/{item["slug"]}.html' for item in sorted(entries, key=lambda x: x["publish_at"])]
+    urls = ["/", "/columns/"] + [f'/columns/{item["slug"]}.html' for item in sorted(entries, key=lambda x: x["publish_at"])]
     rows = []
     for path in urls:
         rows.append(f"  <url><loc>{SITE_URL}{path}</loc><lastmod>{datetime.now(KST).date().isoformat()}</lastmod></url>")
