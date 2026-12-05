@@ -162,7 +162,7 @@
 
     submit.disabled = true; submit.textContent = '보내는 중…';
     status.className = 'form__status'; status.textContent = '';
-    var done = function () { track('generate_lead', { symptom: data.issue }); location.assign('/baekjun-nusu-preview/thanks.html'); };
+    var done = function () { track('generate_lead', { symptom: data.issue }); location.assign('/thanks.html'); };
     if (!FORM_ENDPOINT) { setTimeout(done, 300); return; }
     fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
       .then(function (r) { if (!r.ok) throw new Error(); done(); })
@@ -173,3 +173,4 @@
       });
   });
 })();
+
