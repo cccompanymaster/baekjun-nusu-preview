@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "content" / "columns.json"
 COLUMNS_DIR = ROOT / "columns"
 SITEMAP_PATH = ROOT / "sitemap.xml"
-SITE_URL = "https://www.baekjunnusu.kr"
+SITE_URL = "https://baekjunnusu.kr"
 KST = timezone(timedelta(hours=9))
 
 TOPICS = {
