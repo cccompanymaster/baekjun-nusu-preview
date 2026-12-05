@@ -1,0 +1,36 @@
+name: Publish local leak-detection columns
+
+on:
+  schedule:
+    # 09:00 and 18:00 KST (UTC 00:00 and 09:00)
+    - cron: "0 0 * * *"
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Publish due columns
+        run: python scripts/publish_columns.py
+      - name: Commit and push published pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add columns sitemap.xml
+          if git diff --cached --quiet; then
+            echo "No columns due for publication."
+          else
+            git commit -m "chore: publish scheduled local leak-detection columns"
+            git push
+          fi
+
