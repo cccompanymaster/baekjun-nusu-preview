@@ -229,7 +229,7 @@ def published_entries(entries: list[dict]) -> list[dict]:
     ]
 
 
-def page_shell(title: str, description: str, canonical: str, body: str) -> str:
+def page_shell(title: str, description: str, canonical: str, body: str, image: str = "") -> str:
     return f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -238,13 +238,13 @@ def page_shell(title: str, description: str, canonical: str, body: str) -> str:
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <meta name="robots" content="index,follow">
-<meta property="og:type" content="article">
+<meta property="og:type" content="{'article' if image else 'website'}">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="백준누수탐지공사">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{esc(canonical)}">
-<meta property="og:image" content="{SITE_URL}{TOPICS["ceiling"]["images"][0][0]}">
+<meta property="og:image" content="{SITE_URL}{image or TOPICS["ceiling"]["images"][0][0]}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{esc(canonical)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -261,7 +261,7 @@ def page_shell(title: str, description: str, canonical: str, body: str) -> str:
   </div>
 </header>
 {body}
-<footer class="ftr"><div class="wrap ftr__grid"><div class="ftr__brand"><img class="ftr__logo" src="/assets/media/logo-240.webp" width="96" height="96" alt="백준누수탐지공사 로고" loading="lazy"><strong>백준누수탐지공사</strong><p>누수 탐지와 보수, 하수구 고압세척, 누수 피해 복구</p></div><dl class="ftr__info"><dt>전화</dt><dd><a class="num" href="tel:01045812022">010-4581-2022</a></dd><dt>출동 지역</dt><dd>인천·경기 및 전국</dd><dt>이메일</dt><dd><a href="mailto:Baekjun_nusu@naver.com">Baekjun_nusu@naver.com</a></dd></dl><nav aria-label="정책"><a href="/">홈</a><a href="/privacy.html">개인정보처리방침</a></nav></div><div class="wrap"><p style="margin-top:24px">© 2026 백준누수탐지공사</p></div></footer>
+<footer class="ftr"><div class="wrap ftr__grid"><div class="ftr__brand"><img class="ftr__logo" src="/assets/media/logo-240.webp" width="96" height="96" alt="백준누수탐지공사 로고" loading="lazy"><strong>백준누수탐지공사</strong><p>누수 탐지와 보수, 하수구 고압세척, 누수 피해 복구</p></div><dl class="ftr__info"><dt>전화</dt><dd><a class="num" href="tel:01045812022">010-4581-2022</a></dd><dt>출동 지역</dt><dd>인천·경기 및 전국</dd><dt>이메일</dt><dd><a href="mailto:Baekjun_nusu@naver.com">Baekjun_nusu@naver.com</a></dd></dl><nav aria-label="정책"><a href="/">홈</a><a href="/privacy">개인정보처리방침</a></nav></div><div class="wrap"><p style="margin-top:24px">© 2026 백준누수탐지공사</p></div></footer>
 </body>
 </html>
 '''
@@ -278,7 +278,7 @@ def article_html(item: dict) -> str:
     topic = TOPICS[item["topic"]]
     title = f'{item["region"]} {item["keyword"]}, 현장에서 확인하는 순서'
     description = item["summary"] + " 백준누수탐지공사가 증상 기록부터 장비 탐지와 보수 전 확인사항까지 안내합니다."
-    canonical = f'{SITE_URL}/columns/{item["slug"]}.html'
+    canonical = f'{SITE_URL}/columns/{item["slug"]}'
     published = datetime.fromisoformat(item["publish_at"]).astimezone(KST).strftime("%Y년 %m월 %d일")
     checks = "".join(f"<li>{esc(value)}</li>" for value in topic["checks"])
     steps = "".join(f"<li>{esc(value)}</li>" for value in topic["steps"])
@@ -292,6 +292,7 @@ def article_html(item: dict) -> str:
         "author": {"@type": "Organization", "name": "백준누수탐지공사"},
         "publisher": {"@type": "Organization", "name": "백준누수탐지공사"},
         "mainEntityOfPage": canonical,
+        "image": SITE_URL + topic["images"][0][0],
     }, ensure_ascii=False)
     body = f'''<main class="column-article"><div class="wrap">
 <div class="column-article__head"><p class="column-meta">{esc(item["region"])} · {esc(topic["label"])} · {published}</p><h1>{esc(title)}</h1><p class="column-article__lead">{esc(item["summary"])}</p></div>
@@ -303,7 +304,7 @@ def article_html(item: dict) -> str:
 <h2>급할 때 주의할 점</h2><p>{esc(topic["caution"])}</p>
 <div class="column-cta"><strong>증상과 지역을 알려주시면 방문 필요 여부부터 함께 판단합니다.</strong><p>24시간 전화 상담 · 인천·경기 및 전국 출동</p><a class="btn btn--call" href="tel:01045812022">010-4581-2022 전화 상담</a></div>
 <a class="column-back" href="/columns/">← 지역별 누수 칼럼 목록</a></article></div></main><script type="application/ld+json">{schema}</script>'''
-    return page_shell(title, description, canonical, body)
+    return page_shell(title, description, canonical, body, topic["images"][0][0])
 
 
 def index_html(entries: list[dict]) -> str:
@@ -312,16 +313,20 @@ def index_html(entries: list[dict]) -> str:
         topic = TOPICS[item["topic"]]
         title = f'{item["region"]} {item["keyword"]}, 현장에서 확인하는 순서'
         published = datetime.fromisoformat(item["publish_at"]).astimezone(KST).strftime("%Y.%m.%d")
-        cards.append(f'''<article class="column-card"><a class="column-card__image" href="/columns/{item["slug"]}.html"><img src="{topic["images"][0][0]}" width="1200" height="900" alt="{esc(topic["images"][0][1])}" loading="lazy" decoding="async"></a><div class="column-card__body"><p class="column-card__meta">{esc(item["region"])} · {published}</p><h2><a href="/columns/{item["slug"]}.html">{esc(title)}</a></h2><p>{esc(item["summary"])}</p><div class="column-tags"><span>{esc(item["keyword"])}</span><span>누수탐지 칼럼</span></div></div></article>''')
+        cards.append(f'''<article class="column-card"><a class="column-card__image" href="/columns/{item["slug"]}"><img src="{topic["images"][0][0]}" width="1200" height="900" alt="{esc(topic["images"][0][1])}" loading="lazy" decoding="async"></a><div class="column-card__body"><p class="column-card__meta">{esc(item["region"])} · {published}</p><h2><a href="/columns/{item["slug"]}">{esc(title)}</a></h2><p>{esc(item["summary"])}</p><div class="column-tags"><span>{esc(item["keyword"])}</span><span>누수탐지 칼럼</span></div></div></article>''')
     body = f'''<main class="column-page"><div class="wrap"><header class="column-page__head"><p class="column-meta">백준누수탐지공사 내부 칼럼</p><h1>지역별 누수 증상과<br>확인 순서를 기록합니다.</h1><p>인천·경기 지역을 중심으로 천장·욕실·난방·계량기 누수 증상을 정리합니다. 상담 전 사진과 메모를 준비하는 데 참고하세요.</p></header><section class="column-list" aria-label="지역별 누수 칼럼">{"".join(cards)}</section></div></main>'''
     return page_shell("지역별 누수탐지 칼럼 | 백준누수탐지공사", "인천·경기 지역별 누수탐지 칼럼. 천장·욕실·난방·계량기 누수 증상과 상담 전 확인 순서를 정리합니다.", f"{SITE_URL}/columns/", body)
 
 
 def write_sitemap(entries: list[dict]) -> None:
-    urls = ["/", "/columns/"] + [f'/columns/{item["slug"]}.html' for item in sorted(entries, key=lambda x: x["publish_at"])]
-    rows = []
-    for path in urls:
-        rows.append(f"  <url><loc>{SITE_URL}{path}</loc><lastmod>{datetime.now(KST).date().isoformat()}</lastmod></url>")
+    # The canonical URLs changed on this date. Do not re-date older articles on each run.
+    corrected = "2026-12-07"
+    articles = [
+        (f'/columns/{item["slug"]}', max(corrected, datetime.fromisoformat(item["publish_at"]).astimezone(KST).date().isoformat()))
+        for item in sorted(entries, key=lambda x: x["publish_at"])
+    ]
+    urls = [("/", corrected), ("/columns/", max((date for _, date in articles), default=corrected)), *articles]
+    rows = [f"  <url><loc>{SITE_URL}{path}</loc><lastmod>{date}</lastmod></url>" for path, date in urls]
     SITEMAP_PATH.write_text("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n" + "\n".join(rows) + "\n</urlset>\n", encoding="utf-8")
 
 
