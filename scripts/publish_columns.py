@@ -309,12 +309,23 @@ def article_html(item: dict) -> str:
 
 def index_html(entries: list[dict]) -> str:
     cards = []
+    links = []
     for item in sorted(entries, key=lambda x: x["publish_at"], reverse=True):
         topic = TOPICS[item["topic"]]
         title = f'{item["region"]} {item["keyword"]}, 현장에서 확인하는 순서'
         published = datetime.fromisoformat(item["publish_at"]).astimezone(KST).strftime("%Y.%m.%d")
+        links.append({
+            "@type": "ListItem", "position": len(links) + 1,
+            "name": title, "url": f'{SITE_URL}/columns/{item["slug"]}',
+        })
         cards.append(f'''<article class="column-card"><a class="column-card__image" href="/columns/{item["slug"]}"><img src="{topic["images"][0][0]}" width="1200" height="900" alt="{esc(topic["images"][0][1])}" loading="lazy" decoding="async"></a><div class="column-card__body"><p class="column-card__meta">{esc(item["region"])} · {published}</p><h2><a href="/columns/{item["slug"]}">{esc(title)}</a></h2><p>{esc(item["summary"])}</p><div class="column-tags"><span>{esc(item["keyword"])}</span><span>누수탐지 칼럼</span></div></div></article>''')
     body = f'''<main class="column-page"><div class="wrap"><header class="column-page__head"><p class="column-meta">백준누수탐지공사 내부 칼럼</p><h1>지역별 누수 증상과<br>확인 순서를 기록합니다.</h1><p>인천·경기 지역을 중심으로 천장·욕실·난방·계량기 누수 증상을 정리합니다. 상담 전 사진과 메모를 준비하는 데 참고하세요.</p></header><section class="column-list" aria-label="지역별 누수 칼럼">{"".join(cards)}</section></div></main>'''
+    schema = json.dumps({
+        "@context": "https://schema.org", "@type": "CollectionPage",
+        "name": "지역별 누수탐지 칼럼", "url": f"{SITE_URL}/columns/",
+        "mainEntity": {"@type": "ItemList", "itemListElement": links},
+    }, ensure_ascii=False).replace("<", r"\u003c")
+    body += f'<script type="application/ld+json">{schema}</script>'
     return page_shell("지역별 누수탐지 칼럼 | 백준누수탐지공사", "인천·경기 지역별 누수탐지 칼럼. 천장·욕실·난방·계량기 누수 증상과 상담 전 확인 순서를 정리합니다.", f"{SITE_URL}/columns/", body)
 
 
