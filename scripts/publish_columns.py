@@ -30,9 +30,8 @@ TOPICS = {
             ("/assets/img/symptoms/symptom-heating-1200.webp", "난방 분배기와 연결 배관"),
         ],
         "checks": [
-            "천장 얼룩의 위치와 가장자리를 가까이·멀리서 각각 촬영하기",
+            "안전한 장소에서 천장 얼룩의 위치와 번진 범위를 촬영하기",
             "윗집에서 샤워나 세탁을 한 뒤 얼룩이 커지는지 시간 기록하기",
-            "전등·콘센트 주변이 젖었다면 차단기를 내리고 가까이 가지 않기",
         ],
         "steps": [
             "피해 위치와 시작 시점을 먼저 확인합니다.",
@@ -280,6 +279,19 @@ def article_html(item: dict) -> str:
     description = item["summary"] + " 백준누수탐지공사가 증상 기록부터 장비 탐지와 보수 전 확인사항까지 안내합니다."
     canonical = f'{SITE_URL}/columns/{item["slug"]}'
     published = datetime.fromisoformat(item["publish_at"]).astimezone(KST).strftime("%Y년 %m월 %d일")
+    safety = ""
+    photo_intro = "가까이서 찍은 증상 사진 한 장만으로는 위치 관계를 알기 어렵습니다. 젖은 부분의 확대 사진, 방·욕실·천장 전체가 보이는 사진, 계량기나 보일러 압력계 사진을 함께 남기면 상담과 방문 준비가 빨라집니다."
+    if item["topic"] == "ceiling":
+        safety = (
+            "<p><strong>전기 안전:</strong> 젖은 전등이나 콘센트에는 가까이 가지 마세요. "
+            "마른 곳에서 차단기에 안전하게 닿을 때만 전원을 차단하세요. "
+            "차단기나 접근 경로가 젖었다면 직접 조작하지 말고, "
+            "안전한 곳에서 관리실이나 전기 전문가에게 연락하세요.</p>"
+        )
+        photo_intro = (
+            "사진은 안전이 확보된 곳에서만 찍으세요. "
+            "안전한 거리에서 찍은 천장 얼룩과 방 전체 사진만으로도 위치를 설명하는 데 도움이 됩니다."
+        )
     checks = "".join(f"<li>{esc(value)}</li>" for value in topic["checks"])
     steps = "".join(f"<li>{esc(value)}</li>" for value in topic["steps"])
     schema = json.dumps({
@@ -297,10 +309,10 @@ def article_html(item: dict) -> str:
     body = f'''<main class="column-article"><div class="wrap">
 <div class="column-article__head"><p class="column-meta">{esc(item["region"])} · {esc(topic["label"])} · {published}</p><h1>{esc(title)}</h1><p class="column-article__lead">{esc(item["summary"])}</p></div>
 <figure class="column-article__hero"><img src="{topic["images"][0][0]}" width="1200" height="900" alt="{esc(topic["images"][0][1])}" decoding="async"></figure>
-<article class="column-article__body"><p>{esc(item["region"])}에서 누수 상담을 받을 때는 물이 젖은 위치만 말하는 것보다 언제, 어떤 물 사용 뒤, 얼마나 넓어졌는지를 함께 기록하는 것이 도움이 됩니다. 누수탐지는 보이는 흔적을 원인으로 단정하는 일이 아니라 배관 종류와 물의 이동 경로를 하나씩 좁혀 가는 과정입니다.</p>
+<article class="column-article__body">{safety}<p>{esc(item["region"])}에서 누수 상담을 받을 때는 물이 젖은 위치만 말하는 것보다 언제, 어떤 물 사용 뒤, 얼마나 넓어졌는지를 함께 기록하는 것이 도움이 됩니다. 누수탐지는 보이는 흔적을 원인으로 단정하는 일이 아니라 배관 종류와 물의 이동 경로를 하나씩 좁혀 가는 과정입니다.</p>
 <h2>상담 전에 먼저 기록할 것</h2><ul>{checks}</ul>
 <h2>{esc(item["region"])} 현장에서 확인하는 순서</h2><ol>{steps}</ol>
-<h2>사진을 3~4장 남기면 좋은 이유</h2><p>가까이서 찍은 증상 사진 한 장만으로는 위치 관계를 알기 어렵습니다. 젖은 부분의 확대 사진, 방·욕실·천장 전체가 보이는 사진, 계량기나 보일러 압력계 사진을 함께 남기면 상담과 방문 준비가 빨라집니다. 아래 이미지는 증상별 확인 위치를 이해하기 위한 안내 사진입니다.</p>{gallery_html(topic)}
+<h2>사진을 3~4장 남기면 좋은 이유</h2><p>{esc(photo_intro)} 아래 이미지는 증상별 확인 위치를 이해하기 위한 안내 사진입니다.</p>{gallery_html(topic)}
 <h2>급할 때 주의할 점</h2><p>{esc(topic["caution"])}</p>
 <div class="column-cta"><strong>증상과 지역을 알려주시면 방문 필요 여부부터 함께 판단합니다.</strong><p>24시간 전화 상담 · 인천·경기 및 전국 출동</p><a class="btn btn--call" href="tel:01045812022">010-4581-2022 전화 상담</a></div>
 <a class="column-back" href="/columns/">← 지역별 누수 칼럼 목록</a></article></div></main><script type="application/ld+json">{schema}</script>'''
