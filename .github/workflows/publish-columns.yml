@@ -19,6 +19,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+      - name: Install photo generation dependency
+        run: python -m pip install --disable-pip-version-check Pillow
       - name: Keep a rolling 30-day queue
         run: python scripts/ensure_30day_queue.py
       - name: Build article-specific photo assets
