@@ -270,7 +270,8 @@ def page_shell(title: str, description: str, canonical: str, body: str, image: s
 
 def gallery_html(topic: dict) -> str:
     figures = []
-    for path, caption in topic["images"]:
+    # The hero already shows the first photo; keep the gallery to the remaining three.
+    for path, caption in topic["images"][1:]:
         figures.append(f'<figure><img src="{path}" width="1200" height="900" alt="{esc(caption)}" loading="lazy" decoding="async"><figcaption>{esc(caption)}</figcaption></figure>')
     return "<div class=\"column-gallery\">" + "".join(figures) + "</div>"
 
