@@ -27,8 +27,8 @@ TOPICS = {
         "images": [
             ("/assets/img/columns/ceiling-01.webp", "아파트 천장에 번진 누수 얼룩"),
             ("/assets/img/columns/ceiling-02.webp", "천장 모서리 벽체 열화상 점검"),
-            ("/assets/img/symptoms/symptom-ceiling-1200.webp", "아파트 천장에 번진 물자국"),
-            ("/assets/media/tech-1200.webp", "누수탐지 장비를 사용하는 현장"),
+            ("/assets/img/columns/ceiling-03.webp", "천장 모서리 수분 측정"),
+            ("/assets/img/columns/ceiling-04.webp", "벽체 젖은 범위 표시"),
         ],
         "checks": [
             "안전한 장소에서 천장 얼룩의 위치와 번진 범위를 촬영하기",
@@ -48,7 +48,7 @@ TOPICS = {
             ("/assets/img/columns/bath-01.webp", "욕실 배수구 주변 수분 측정"),
             ("/assets/img/columns/bath-02.webp", "욕실 하부장 배관 연결부"),
             ("/assets/img/columns/bath-03.webp", "샤워실 줄눈과 문턱 점검"),
-            ("/assets/img/symptoms/symptom-bath-1200.webp", "욕실 바닥과 배수구 주변"),
+            ("/assets/img/columns/bath-04.webp", "욕실 배수구와 줄눈 확인"),
         ],
         "checks": [
             "샤워 직후에만 젖는지 물을 쓰지 않아도 젖는지 나누어 보기",
@@ -68,8 +68,8 @@ TOPICS = {
         "images": [
             ("/assets/img/columns/heating-01.webp", "난방 분배기 밸브 점검"),
             ("/assets/img/columns/heating-02.webp", "난방 바닥과 압력 점검 도구"),
-            ("/assets/img/symptoms/symptom-heating-1200.webp", "난방 분배기와 연결 배관"),
-            ("/assets/media/tech-1200.webp", "청음 장비로 배관을 확인하는 현장"),
+            ("/assets/img/columns/heating-03.webp", "난방 바닥 열화상 점검"),
+            ("/assets/img/columns/heating-04.webp", "난방 배관 압력계와 밸브"),
         ],
         "checks": [
             "보일러 압력 수치와 물을 보충한 날짜를 메모하기",
@@ -89,8 +89,8 @@ TOPICS = {
         "images": [
             ("/assets/img/columns/meter-01.webp", "외부 수도계량기함 점검"),
             ("/assets/img/columns/meter-02.webp", "싱크대 아래 수도계량기와 밸브"),
-            ("/assets/img/symptoms/symptom-meter-1200.webp", "수도 계량기와 별 모양 바늘"),
-            ("/assets/img/symptoms/symptom-outdoor-1200.webp", "땅속 급수관 주변의 물기"),
+            ("/assets/img/columns/meter-03.webp", "젖은 흙 주변 계량기 점검"),
+            ("/assets/img/columns/meter-04.webp", "공동 계량기 패널 확인"),
         ],
         "checks": [
             "수도꼭지·세탁기·정수기·보일러 급수를 모두 잠그기",
@@ -110,8 +110,8 @@ TOPICS = {
         "images": [
             ("/assets/img/columns/kitchen-01.webp", "싱크대 하부장 급수 연결부"),
             ("/assets/img/columns/kitchen-02.webp", "식기세척기 배수 연결부 점검"),
-            ("/assets/img/symptoms/symptom-kitchen-1200.webp", "싱크대 아래 연결부"),
-            ("/assets/media/tech-1200.webp", "벽 속 배관을 확인하는 작업자"),
+            ("/assets/img/columns/kitchen-03.webp", "싱크대 수전 급수호스 점검"),
+            ("/assets/img/columns/kitchen-04.webp", "주방 하부장 수분 측정"),
         ],
         "checks": [
             "싱크대 아래장을 비우고 연결부를 마른 휴지로 닦기",
@@ -131,8 +131,8 @@ TOPICS = {
         "images": [
             ("/assets/img/columns/outdoor-01.webp", "마당 젖은 바닥과 급수관 연결부"),
             ("/assets/img/columns/outdoor-02.webp", "외벽과 옥상 빗물 흔적"),
-            ("/assets/img/symptoms/symptom-outdoor-1200.webp", "땅을 파서 드러난 급수관 이음부"),
-            ("/assets/img/symptoms/symptom-ceiling-1200.webp", "실내에 나타난 누수 흔적"),
+            ("/assets/img/columns/outdoor-03.webp", "빗물받이와 외벽 젖은 흔적"),
+            ("/assets/img/columns/outdoor-04.webp", "땅속 급수관 확인 구간"),
         ],
         "checks": [
             "비가 오지 않아도 특정 바닥만 계속 젖는지 보기",
@@ -152,8 +152,8 @@ TOPICS = {
         "images": [
             ("/assets/img/columns/cost-01.webp", "누수 상담 전 사진과 점검표"),
             ("/assets/img/columns/cost-02.webp", "누수탐지 장비와 견적 준비"),
-            ("/assets/media/tech-1200.webp", "누수탐지 장비를 준비하는 현장"),
-            ("/assets/img/symptoms/symptom-meter-1200.webp", "계량기 움직임 확인"),
+            ("/assets/img/columns/cost-03.webp", "현장 치수 확인과 상담 준비"),
+            ("/assets/img/columns/cost-04.webp", "누수탐지 도구와 견적 자료"),
         ],
         "checks": [
             "젖은 곳과 시작 시점을 사진·메모로 남기기",
@@ -173,8 +173,8 @@ TOPICS = {
         "images": [
             ("/assets/img/columns/drain-01.webp", "욕실 바닥 배수구 역류 점검"),
             ("/assets/img/columns/drain-02.webp", "싱크대 배수관 내시경 점검"),
-            ("/assets/img/symptoms/symptom-kitchen-1200.webp", "싱크대 하부와 배수 연결부"),
-            ("/assets/img/symptoms/symptom-bath-1200.webp", "욕실 배수구 주변"),
+            ("/assets/img/columns/drain-03.webp", "욕실 배수구 덮개 분리 점검"),
+            ("/assets/img/columns/drain-04.webp", "외부 배수구와 젖은 바닥"),
         ],
         "checks": [
             "물이 올라오는 위치와 사용한 물의 종류를 기록하기",
@@ -194,8 +194,8 @@ TOPICS = {
         "images": [
             ("/assets/img/columns/freeze-01.webp", "겨울철 외부 급수관 보온 점검"),
             ("/assets/img/columns/freeze-02.webp", "동파 의심 배관과 밸브 점검"),
-            ("/assets/img/symptoms/symptom-outdoor-1200.webp", "외부 급수관 주변 물기"),
-            ("/assets/img/symptoms/symptom-meter-1200.webp", "계량기함 점검"),
+            ("/assets/img/columns/freeze-03.webp", "보온재로 감싼 동파 의심 배관"),
+            ("/assets/img/columns/freeze-04.webp", "서리가 낀 계량기함 점검"),
         ],
         "checks": [
             "메인 밸브를 잠그고 전기 설비 주변 물기를 피하기",
