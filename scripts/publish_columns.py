@@ -268,16 +268,27 @@ def page_shell(title: str, description: str, canonical: str, body: str, image: s
 '''
 
 
-def gallery_html(topic: dict) -> str:
+def article_images(item: dict, topic: dict) -> list[tuple[str, str]]:
+    return [
+        (
+            f'/assets/img/columns/articles/{item["slug"]}-{index:02d}.webp',
+            caption,
+        )
+        for index, (_, caption) in enumerate(topic["images"], start=1)
+    ]
+
+
+def gallery_html(images: list[tuple[str, str]]) -> str:
     figures = []
     # The hero already shows the first photo; keep the gallery to the remaining three.
-    for path, caption in topic["images"][1:]:
+    for path, caption in images[1:]:
         figures.append(f'<figure><img src="{path}" width="1200" height="900" alt="{esc(caption)}" loading="lazy" decoding="async"><figcaption>{esc(caption)}</figcaption></figure>')
     return "<div class=\"column-gallery\">" + "".join(figures) + "</div>"
 
 
 def article_html(item: dict) -> str:
     topic = TOPICS[item["topic"]]
+    images = article_images(item, topic)
     title = f'{item["region"]} {item["keyword"]}, 현장에서 확인하는 순서'
     description = item["summary"] + " 백준누수탐지공사가 증상 기록부터 장비 탐지와 보수 전 확인사항까지 안내합니다."
     canonical = f'{SITE_URL}/columns/{item["slug"]}'
@@ -307,19 +318,19 @@ def article_html(item: dict) -> str:
         "author": {"@type": "Organization", "name": "백준누수탐지공사"},
         "publisher": {"@type": "Organization", "name": "백준누수탐지공사"},
         "mainEntityOfPage": canonical,
-        "image": SITE_URL + topic["images"][0][0],
+        "image": SITE_URL + images[0][0],
     }, ensure_ascii=False)
     body = f'''<main class="column-article"><div class="wrap">
 <div class="column-article__head"><p class="column-meta">{esc(item["region"])} · {esc(topic["label"])} · {published}</p><h1>{esc(title)}</h1><p class="column-article__lead">{esc(item["summary"])}</p></div>
-<figure class="column-article__hero"><img src="{topic["images"][0][0]}" width="1200" height="900" alt="{esc(topic["images"][0][1])}" decoding="async"></figure>
+<figure class="column-article__hero"><img src="{images[0][0]}" width="1200" height="900" alt="{esc(images[0][1])}" decoding="async"></figure>
 <article class="column-article__body">{safety}<p>{esc(item["region"])}에서 누수 상담을 받을 때는 물이 젖은 위치만 말하는 것보다 언제, 어떤 물 사용 뒤, 얼마나 넓어졌는지를 함께 기록하는 것이 도움이 됩니다. 누수탐지는 보이는 흔적을 원인으로 단정하는 일이 아니라 배관 종류와 물의 이동 경로를 하나씩 좁혀 가는 과정입니다.</p>
 <h2>상담 전에 먼저 기록할 것</h2><ul>{checks}</ul>
 <h2>{esc(item["region"])} 현장에서 확인하는 순서</h2><ol>{steps}</ol>
-<h2>사진을 3~4장 남기면 좋은 이유</h2><p>{esc(photo_intro)} 아래 이미지는 증상별 확인 위치를 이해하기 위한 안내 사진입니다.</p>{gallery_html(topic)}
+<h2>사진을 3~4장 남기면 좋은 이유</h2><p>{esc(photo_intro)} 아래 이미지는 증상별 확인 위치를 이해하기 위한 안내 사진입니다.</p>{gallery_html(images)}
 <h2>급할 때 주의할 점</h2><p>{esc(topic["caution"])}</p>
 <div class="column-cta"><strong>증상과 지역을 알려주시면 방문 필요 여부부터 함께 판단합니다.</strong><p>24시간 전화 상담 · 인천·경기 및 전국 출동</p><a class="btn btn--call" href="tel:01045812022">010-4581-2022 전화 상담</a></div>
 <a class="column-back" href="/columns/">← 지역별 누수 칼럼 목록</a></article></div></main><script type="application/ld+json">{schema}</script>'''
-    return page_shell(title, description, canonical, body, topic["images"][0][0])
+    return page_shell(title, description, canonical, body, images[0][0])
 
 
 def index_html(entries: list[dict]) -> str:
@@ -327,13 +338,14 @@ def index_html(entries: list[dict]) -> str:
     links = []
     for item in sorted(entries, key=lambda x: x["publish_at"], reverse=True):
         topic = TOPICS[item["topic"]]
+        images = article_images(item, topic)
         title = f'{item["region"]} {item["keyword"]}, 현장에서 확인하는 순서'
         published = datetime.fromisoformat(item["publish_at"]).astimezone(KST).strftime("%Y.%m.%d")
         links.append({
             "@type": "ListItem", "position": len(links) + 1,
             "name": title, "url": f'{SITE_URL}/columns/{item["slug"]}',
         })
-        cards.append(f'''<article class="column-card"><a class="column-card__image" href="/columns/{item["slug"]}"><img src="{topic["images"][0][0]}" width="1200" height="900" alt="{esc(topic["images"][0][1])}" loading="lazy" decoding="async"></a><div class="column-card__body"><p class="column-card__meta">{esc(item["region"])} · {published}</p><h2><a href="/columns/{item["slug"]}">{esc(title)}</a></h2><p>{esc(item["summary"])}</p><div class="column-tags"><span>{esc(item["keyword"])}</span><span>누수탐지 칼럼</span></div></div></article>''')
+        cards.append(f'''<article class="column-card"><a class="column-card__image" href="/columns/{item["slug"]}"><img src="{images[0][0]}" width="1200" height="900" alt="{esc(images[0][1])}" loading="lazy" decoding="async"></a><div class="column-card__body"><p class="column-card__meta">{esc(item["region"])} · {published}</p><h2><a href="/columns/{item["slug"]}">{esc(title)}</a></h2><p>{esc(item["summary"])}</p><div class="column-tags"><span>{esc(item["keyword"])}</span><span>누수탐지 칼럼</span></div></div></article>''')
     body = f'''<main class="column-page"><div class="wrap"><header class="column-page__head"><p class="column-meta">백준누수탐지공사 내부 칼럼</p><h1>지역별 누수 증상과<br>확인 순서를 기록합니다.</h1><p>인천·경기 지역을 중심으로 천장·욕실·난방·계량기 누수 증상을 정리합니다. 상담 전 사진과 메모를 준비하는 데 참고하세요.</p></header><section class="column-list" aria-label="지역별 누수 칼럼">{"".join(cards)}</section></div></main>'''
     schema = json.dumps({
         "@context": "https://schema.org", "@type": "CollectionPage",
@@ -349,12 +361,13 @@ def cdata(value: str) -> str:
 
 
 def rss_content(item: dict, topic: dict) -> str:
+    photo_set = article_images(item, topic)
     title = f'{item["region"]} {item["keyword"]}, 현장에서 확인하는 순서'
     checks = "".join(f"<li>{esc(value)}</li>" for value in topic["checks"])
     steps = "".join(f"<li>{esc(value)}</li>" for value in topic["steps"])
-    images = "".join(
+    images_html = "".join(
         f'<p><img src="{SITE_URL}{path}" alt="{esc(caption)}"></p>'
-        for path, caption in topic["images"]
+        for path, caption in photo_set
     )
     return (
         f"<p><strong>{esc(title)}</strong></p>"
@@ -364,7 +377,7 @@ def rss_content(item: dict, topic: dict) -> str:
         f"<h2>상담 전에 먼저 기록할 것</h2><ul>{checks}</ul>"
         f"<h2>현장에서 확인하는 순서</h2><ol>{steps}</ol>"
         f"<h2>주의할 점</h2><p>{esc(topic['caution'])}</p>"
-        f"{images}"
+        f"{images_html}"
         f"<p>백준누수탐지공사 · 인천·경기 및 전국 출동 · "
         f'<a href="tel:01045812022">010-4581-2022</a></p>'
     )

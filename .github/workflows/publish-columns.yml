@@ -21,13 +21,15 @@ jobs:
           python-version: "3.x"
       - name: Keep a rolling 30-day queue
         run: python scripts/ensure_30day_queue.py
+      - name: Build article-specific photo assets
+        run: python scripts/generate_column_images.py
       - name: Publish due columns
         run: python scripts/publish_columns.py
       - name: Commit and push published pages
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add columns sitemap.xml rss.xml content/columns.json
+          git add columns sitemap.xml rss.xml content/columns.json content/column-image-manifest.json assets/img/columns/articles
           if git diff --cached --quiet; then
             echo "No columns due for publication."
           else
