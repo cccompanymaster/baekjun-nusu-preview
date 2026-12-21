@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://baekjunnusu.kr/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://baekjunnusu.kr/columns/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://baekjunnusu.kr/columns/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://baekjunnusu.kr/columns/incheon-ceiling-leak-detection</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://baekjunnusu.kr/columns/michuhol-bathroom-leak-detection</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://baekjunnusu.kr/columns/namdong-boiler-leak-detection</loc><lastmod>2026-12-07</lastmod></url>
@@ -30,4 +30,7 @@
   <url><loc>https://baekjunnusu.kr/columns/incheon-ceiling-leak-cause</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://baekjunnusu.kr/columns/incheon-boiler-water-loss</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://baekjunnusu.kr/columns/incheon-underground-pipe-leak</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://baekjunnusu.kr/columns/michuhol-ceiling-leak-detection-1221-0900</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://baekjunnusu.kr/columns/namdong-bath-leak-detection-1221-1100</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://baekjunnusu.kr/columns/yeonsu-heating-leak-detection-1221-1300</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>

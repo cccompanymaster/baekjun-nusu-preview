@@ -1422,5 +1422,45 @@
     "publish_at": "2027-01-19T18:00:00+09:00",
     "summary": "세대 배관과 공용 배관이 함께 지나는 빌라에서 누수 위치와 책임 범위를 섣불리 단정하지 않는 점검 기준입니다.",
     "topic": "ceiling"
+  },
+  {
+    "slug": "gimpo-janggi-outdoor-leak-detection-0120-0900",
+    "region": "김포 장기동",
+    "keyword": "외벽 옥상 누수탐지",
+    "publish_at": "2027-01-20T09:00:00+09:00",
+    "summary": "비가 온 뒤 생긴 벽·천장 흔적을 실내 배관 누수와 외벽·옥상 유입으로 구분하는 현장 확인법입니다.",
+    "topic": "outdoor"
+  },
+  {
+    "slug": "siheung-baegot-cost-leak-detection-0120-1100",
+    "region": "시흥 배곧",
+    "keyword": "누수탐지 비용",
+    "publish_at": "2027-01-20T11:00:00+09:00",
+    "summary": "출장·탐지·보수 비용이 나뉘는 이유와 상담 전에 준비하면 좋은 사진·주소·증상 기록을 정리했습니다.",
+    "topic": "cost"
+  },
+  {
+    "slug": "bucheon-jung-drain-leak-detection-0120-1300",
+    "region": "부천 중동",
+    "keyword": "하수구 역류 누수",
+    "publish_at": "2027-01-20T13:00:00+09:00",
+    "summary": "물이 올라오는 위치와 사용 시점을 기록해 하수구 막힘, 배수관 문제, 급수 누수를 구분하는 방법입니다.",
+    "topic": "drain"
+  },
+  {
+    "slug": "michuhol-freeze-leak-detection-0120-1500",
+    "region": "인천 미추홀구",
+    "keyword": "동파 누수탐지",
+    "publish_at": "2027-01-20T15:00:00+09:00",
+    "summary": "동파가 의심될 때 밸브를 잠그고 전기·보일러 안전을 확인한 뒤 누수 위치를 좁히는 순서입니다.",
+    "topic": "freeze"
+  },
+  {
+    "slug": "namdong-ceiling-leak-detection-0120-1800",
+    "region": "인천 남동구",
+    "keyword": "빌라 누수탐지",
+    "publish_at": "2027-01-20T18:00:00+09:00",
+    "summary": "세대 배관과 공용 배관이 함께 지나는 빌라에서 누수 위치와 책임 범위를 섣불리 단정하지 않는 점검 기준입니다.",
+    "topic": "ceiling"
   }
 ]
