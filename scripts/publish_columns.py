@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "content" / "columns.json"
 COLUMNS_DIR = ROOT / "columns"
 SITEMAP_PATH = ROOT / "sitemap.xml"
+RSS_PATH = ROOT / "rss.xml"
 SITE_URL = "https://baekjunnusu.kr"
 KST = timezone(timedelta(hours=9))
 
@@ -246,6 +247,7 @@ def page_shell(title: str, description: str, canonical: str, body: str, image: s
 <meta property="og:image" content="{SITE_URL}{image or TOPICS["ceiling"]["images"][0][0]}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{esc(canonical)}">
+<link rel="alternate" type="application/rss+xml" title="백준누수탐지공사 최신 칼럼" href="/rss.xml">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/css/fonts.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="/assets/css/fonts.css"></noscript>
@@ -341,6 +343,68 @@ def index_html(entries: list[dict]) -> str:
     return page_shell("지역별 누수탐지 칼럼 | 백준누수탐지공사", "인천·경기 지역별 누수탐지 칼럼. 천장·욕실·난방·계량기 누수 증상과 상담 전 확인 순서를 정리합니다.", f"{SITE_URL}/columns/", body)
 
 
+def cdata(value: str) -> str:
+    return value.replace("]]>", "]]]]><![CDATA[>")
+
+
+def rss_content(item: dict, topic: dict) -> str:
+    title = f'{item["region"]} {item["keyword"]}, 현장에서 확인하는 순서'
+    checks = "".join(f"<li>{esc(value)}</li>" for value in topic["checks"])
+    steps = "".join(f"<li>{esc(value)}</li>" for value in topic["steps"])
+    images = "".join(
+        f'<p><img src="{SITE_URL}{path}" alt="{esc(caption)}"></p>'
+        for path, caption in topic["images"]
+    )
+    return (
+        f"<p><strong>{esc(title)}</strong></p>"
+        f"<p>{esc(item['summary'])}</p>"
+        f"<p>{esc(item['region'])}에서 누수 상담을 받을 때는 물이 젖은 위치와 "
+        "물 사용 시점, 번진 범위를 함께 기록하는 것이 도움이 됩니다.</p>"
+        f"<h2>상담 전에 먼저 기록할 것</h2><ul>{checks}</ul>"
+        f"<h2>현장에서 확인하는 순서</h2><ol>{steps}</ol>"
+        f"<h2>주의할 점</h2><p>{esc(topic['caution'])}</p>"
+        f"{images}"
+        f"<p>백준누수탐지공사 · 인천·경기 및 전국 출동 · "
+        f'<a href="tel:01045812022">010-4581-2022</a></p>'
+    )
+
+
+def write_rss(entries: list[dict]) -> None:
+    latest = sorted(entries, key=lambda x: x["publish_at"], reverse=True)[:50]
+    items = []
+    for item in latest:
+        topic = TOPICS[item["topic"]]
+        title = f'{item["region"]} {item["keyword"]}, 현장에서 확인하는 순서'
+        link = f'{SITE_URL}/columns/{item["slug"]}'
+        pub_date = datetime.fromisoformat(item["publish_at"]).astimezone(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
+        content = cdata(rss_content(item, topic))
+        items.append(
+            f"""    <item>
+      <title>{esc(title)}</title>
+      <link>{link}</link>
+      <guid isPermaLink="true">{link}</guid>
+      <description><![CDATA[{content}]]></description>
+      <content:encoded><![CDATA[{content}]]></content:encoded>
+      <pubDate>{pub_date}</pubDate>
+    </item>"""
+        )
+    now = datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
+    rss = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>백준누수탐지공사 최신 칼럼</title>
+    <link>{SITE_URL}/columns/</link>
+    <description>인천·경기 지역별 누수 증상과 확인 순서를 정리한 백준누수탐지공사 최신 칼럼입니다.</description>
+    <language>ko</language>
+    <atom:link href="{SITE_URL}/rss.xml" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>{now}</lastBuildDate>
+{chr(10).join(items)}
+  </channel>
+</rss>
+"""
+    RSS_PATH.write_text(rss, encoding="utf-8")
+
+
 def write_sitemap(entries: list[dict]) -> None:
     # The canonical URLs changed on this date. Do not re-date older articles on each run.
     corrected = "2026-12-07"
@@ -361,6 +425,7 @@ def main() -> None:
     for item in live:
         (COLUMNS_DIR / f'{item["slug"]}.html').write_text(article_html(item), encoding="utf-8")
     write_sitemap(live)
+    write_rss(live)
     print(f"published {len(live)} of {len(entries)} scheduled columns")
 
 
