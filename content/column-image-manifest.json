@@ -4,8 +4,8 @@
     "width": 1200,
     "height": 900
   },
-  "article_count": 188,
-  "image_count": 752,
+  "article_count": 193,
+  "image_count": 772,
   "articles": [
     {
       "slug": "incheon-ceiling-leak-detection",
@@ -5644,6 +5644,156 @@
           "source": "/assets/img/columns/ceiling-04.webp",
           "slot": 4,
           "sha256": "6c0732e0ddab33ff3c1500835aabba1022403975e0e90e46621d60a9b4f23a0c"
+        }
+      ]
+    },
+    {
+      "slug": "gimpo-janggi-outdoor-leak-detection-0122-0900",
+      "topic": "outdoor",
+      "images": [
+        {
+          "path": "/assets/img/columns/articles/gimpo-janggi-outdoor-leak-detection-0122-0900-01.webp",
+          "source": "/assets/img/columns/outdoor-01.webp",
+          "slot": 1,
+          "sha256": "1e01e0cf108d8f457b0de12dd20e14272a32f96a1f9c26b242cd7b7d5b0b1d5f"
+        },
+        {
+          "path": "/assets/img/columns/articles/gimpo-janggi-outdoor-leak-detection-0122-0900-02.webp",
+          "source": "/assets/img/columns/outdoor-02.webp",
+          "slot": 2,
+          "sha256": "5799de81a7fe388459db6ea8fddccffb12bb10523f25816f9ef023dd28d07c7f"
+        },
+        {
+          "path": "/assets/img/columns/articles/gimpo-janggi-outdoor-leak-detection-0122-0900-03.webp",
+          "source": "/assets/img/columns/outdoor-03.webp",
+          "slot": 3,
+          "sha256": "d86049892b80787969d1aa2a8bdfb6275cbb30dfb48374b2437880f7d18cec89"
+        },
+        {
+          "path": "/assets/img/columns/articles/gimpo-janggi-outdoor-leak-detection-0122-0900-04.webp",
+          "source": "/assets/img/columns/outdoor-04.webp",
+          "slot": 4,
+          "sha256": "f45e8543fc97a4c611d304f5996f5b4699aa31ff8da4f2b10f259cc8d7cd177d"
+        }
+      ]
+    },
+    {
+      "slug": "siheung-baegot-cost-leak-detection-0122-1100",
+      "topic": "cost",
+      "images": [
+        {
+          "path": "/assets/img/columns/articles/siheung-baegot-cost-leak-detection-0122-1100-01.webp",
+          "source": "/assets/img/columns/cost-01.webp",
+          "slot": 1,
+          "sha256": "3cf12a948523962f6fe7cadca4954ac4d54ee1f37c68bafcc40b54d002d9ecde"
+        },
+        {
+          "path": "/assets/img/columns/articles/siheung-baegot-cost-leak-detection-0122-1100-02.webp",
+          "source": "/assets/img/columns/cost-02.webp",
+          "slot": 2,
+          "sha256": "64f48037704a50dde759b654e9d6cc695948aa0112fddb961d26850e3faf0f0e"
+        },
+        {
+          "path": "/assets/img/columns/articles/siheung-baegot-cost-leak-detection-0122-1100-03.webp",
+          "source": "/assets/img/columns/cost-03.webp",
+          "slot": 3,
+          "sha256": "b7b5acbae16857da290bf98be15a6f01fe83287593231112325cec6d76dfc65b"
+        },
+        {
+          "path": "/assets/img/columns/articles/siheung-baegot-cost-leak-detection-0122-1100-04.webp",
+          "source": "/assets/img/columns/cost-04.webp",
+          "slot": 4,
+          "sha256": "ae2ad2e56a3208e9ca1ebe5e80d8693af48c30811fc689e4b9dc305b1157e0da"
+        }
+      ]
+    },
+    {
+      "slug": "bucheon-jung-drain-leak-detection-0122-1300",
+      "topic": "drain",
+      "images": [
+        {
+          "path": "/assets/img/columns/articles/bucheon-jung-drain-leak-detection-0122-1300-01.webp",
+          "source": "/assets/img/columns/drain-01.webp",
+          "slot": 1,
+          "sha256": "ced02524bd1f4c1f286f0d72b703411dc7f2b3e0e58976ab95e68f9730f3c0bf"
+        },
+        {
+          "path": "/assets/img/columns/articles/bucheon-jung-drain-leak-detection-0122-1300-02.webp",
+          "source": "/assets/img/columns/drain-02.webp",
+          "slot": 2,
+          "sha256": "9fb3ae1a7e628e2fab5152d0915b6c2c39f622b6db07ee4d86afb0b992b547cf"
+        },
+        {
+          "path": "/assets/img/columns/articles/bucheon-jung-drain-leak-detection-0122-1300-03.webp",
+          "source": "/assets/img/columns/drain-03.webp",
+          "slot": 3,
+          "sha256": "d84836ddcd436fefac50e334c69331d442963c5b5a5b870d79e775b681c981b1"
+        },
+        {
+          "path": "/assets/img/columns/articles/bucheon-jung-drain-leak-detection-0122-1300-04.webp",
+          "source": "/assets/img/columns/drain-04.webp",
+          "slot": 4,
+          "sha256": "b95b18bbd2c5dacee637db6f586f8ba846e509f89d0c6debc049e525f710d83a"
+        }
+      ]
+    },
+    {
+      "slug": "michuhol-freeze-leak-detection-0122-1500",
+      "topic": "freeze",
+      "images": [
+        {
+          "path": "/assets/img/columns/articles/michuhol-freeze-leak-detection-0122-1500-01.webp",
+          "source": "/assets/img/columns/freeze-01.webp",
+          "slot": 1,
+          "sha256": "fee8144617292173bb3bd5469de1ce4918262e819b71bc20875056d776742f89"
+        },
+        {
+          "path": "/assets/img/columns/articles/michuhol-freeze-leak-detection-0122-1500-02.webp",
+          "source": "/assets/img/columns/freeze-02.webp",
+          "slot": 2,
+          "sha256": "f119915230fe413e783360baaeb5c7ed036e6d46b9edbaf3f124474a6c915ad7"
+        },
+        {
+          "path": "/assets/img/columns/articles/michuhol-freeze-leak-detection-0122-1500-03.webp",
+          "source": "/assets/img/columns/freeze-03.webp",
+          "slot": 3,
+          "sha256": "f963744f10497f70fbd267c08f574cb1c18db43b3e3afcb53c74fe037ece69d8"
+        },
+        {
+          "path": "/assets/img/columns/articles/michuhol-freeze-leak-detection-0122-1500-04.webp",
+          "source": "/assets/img/columns/freeze-04.webp",
+          "slot": 4,
+          "sha256": "078716b3c58008250df4b25a4966323bb71921a0e875fb6631b7fb76ff298cdd"
+        }
+      ]
+    },
+    {
+      "slug": "namdong-ceiling-leak-detection-0122-1800",
+      "topic": "ceiling",
+      "images": [
+        {
+          "path": "/assets/img/columns/articles/namdong-ceiling-leak-detection-0122-1800-01.webp",
+          "source": "/assets/img/columns/ceiling-01.webp",
+          "slot": 1,
+          "sha256": "bf05295bb46f29ecdf39da2b38ed485676299c849826b58e5f8ab6ddfc8ee803"
+        },
+        {
+          "path": "/assets/img/columns/articles/namdong-ceiling-leak-detection-0122-1800-02.webp",
+          "source": "/assets/img/columns/ceiling-02.webp",
+          "slot": 2,
+          "sha256": "38f75e806d61187845ce34028f7fcf428768a780349bb1b816ba52f08b9b3bde"
+        },
+        {
+          "path": "/assets/img/columns/articles/namdong-ceiling-leak-detection-0122-1800-03.webp",
+          "source": "/assets/img/columns/ceiling-03.webp",
+          "slot": 3,
+          "sha256": "968169933fc0acda57b7c5b35cb4a9e10b856efbe1e46422d6d168ebedd3e33d"
+        },
+        {
+          "path": "/assets/img/columns/articles/namdong-ceiling-leak-detection-0122-1800-04.webp",
+          "source": "/assets/img/columns/ceiling-04.webp",
+          "slot": 4,
+          "sha256": "3e12badde094a22ae40774ddd912462ab75d6806c0a6e04a41370a28215468d0"
         }
       ]
     }
