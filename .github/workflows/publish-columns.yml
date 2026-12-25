@@ -2,12 +2,17 @@ name: Publish local leak-detection columns
 
 on:
   schedule:
-    # 09:00, 11:00, 13:00, 15:00, and 18:00 KST
-    - cron: "0 0,2,4,6,9 * * *"
+    # Run hourly so a delayed GitHub scheduler still catches every due slot.
+    # The publisher only releases entries whose original publish_at has arrived.
+    - cron: "0 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: publish-columns
+  cancel-in-progress: false
 
 jobs:
   publish:
