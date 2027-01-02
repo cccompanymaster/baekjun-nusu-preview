@@ -1,6 +1,6 @@
 """Publish scheduled local-service columns as static HTML.
 
-The GitHub Actions workflow runs this script twice a day. It turns only the
+The GitHub Actions workflow checks for due entries hourly. It turns only the
 entries whose publish_at has arrived into crawlable HTML pages, updates the
 column index, and refreshes the sitemap. No external API or secret is needed.
 """
@@ -286,13 +286,7 @@ def gallery_html(images: list[tuple[str, str]]) -> str:
     return "<div class=\"column-gallery\">" + "".join(figures) + "</div>"
 
 
-def article_html(item: dict) -> str:
-    topic = TOPICS[item["topic"]]
-    images = article_images(item, topic)
-    title = f'{item["region"]} {item["keyword"]}, 현장에서 확인하는 순서'
-    description = item["summary"] + " 백준누수탐지공사가 증상 기록부터 장비 탐지와 보수 전 확인사항까지 안내합니다."
-    canonical = f'{SITE_URL}/columns/{item["slug"]}'
-    published = datetime.fromisoformat(item["publish_at"]).astimezone(KST).strftime("%Y년 %m월 %d일")
+def safety_and_photo_note(item: dict) -> tuple[str, str]:
     safety = ""
     photo_intro = "가까이서 찍은 증상 사진 한 장만으로는 위치 관계를 알기 어렵습니다. 젖은 부분의 확대 사진, 방·욕실·천장 전체가 보이는 사진, 계량기나 보일러 압력계 사진을 함께 남기면 상담과 방문 준비가 빨라집니다."
     if item["topic"] == "ceiling":
@@ -306,6 +300,17 @@ def article_html(item: dict) -> str:
             "사진은 안전이 확보된 곳에서만 찍으세요. "
             "안전한 거리에서 찍은 천장 얼룩과 방 전체 사진만으로도 위치를 설명하는 데 도움이 됩니다."
         )
+    return safety, photo_intro
+
+
+def article_html(item: dict) -> str:
+    topic = TOPICS[item["topic"]]
+    images = article_images(item, topic)
+    title = item.get("headline") or f'{item["region"]} {item["keyword"]}, 현장에서 확인하는 순서'
+    description = item["summary"] + " 백준누수탐지공사가 증상 기록부터 장비 탐지와 보수 전 확인사항까지 안내합니다."
+    canonical = f'{SITE_URL}/columns/{item["slug"]}'
+    published = datetime.fromisoformat(item["publish_at"]).astimezone(KST).strftime("%Y년 %m월 %d일")
+    safety, photo_intro = safety_and_photo_note(item)
     checks = "".join(f"<li>{esc(value)}</li>" for value in topic["checks"])
     steps = "".join(f"<li>{esc(value)}</li>" for value in topic["steps"])
     schema = json.dumps({
@@ -339,7 +344,7 @@ def index_html(entries: list[dict]) -> str:
     for item in sorted(entries, key=lambda x: x["publish_at"], reverse=True):
         topic = TOPICS[item["topic"]]
         images = article_images(item, topic)
-        title = f'{item["region"]} {item["keyword"]}, 현장에서 확인하는 순서'
+        title = item.get("headline") or f'{item["region"]} {item["keyword"]}, 현장에서 확인하는 순서'
         published = datetime.fromisoformat(item["publish_at"]).astimezone(KST).strftime("%Y.%m.%d")
         links.append({
             "@type": "ListItem", "position": len(links) + 1,
@@ -361,8 +366,10 @@ def cdata(value: str) -> str:
 
 
 def rss_content(item: dict, topic: dict) -> str:
+    safety, photo_intro = safety_and_photo_note(item)
+    safety_and_photo = f"{safety}<p>{esc(photo_intro)}</p>" if safety else ""
     photo_set = article_images(item, topic)
-    title = f'{item["region"]} {item["keyword"]}, 현장에서 확인하는 순서'
+    title = item.get("headline") or f'{item["region"]} {item["keyword"]}, 현장에서 확인하는 순서'
     checks = "".join(f"<li>{esc(value)}</li>" for value in topic["checks"])
     steps = "".join(f"<li>{esc(value)}</li>" for value in topic["steps"])
     images_html = "".join(
@@ -371,7 +378,7 @@ def rss_content(item: dict, topic: dict) -> str:
     )
     return (
         f"<p><strong>{esc(title)}</strong></p>"
-        f"<p>{esc(item['summary'])}</p>"
+        f"{safety_and_photo}<p>{esc(item['summary'])}</p>"
         f"<p>{esc(item['region'])}에서 누수 상담을 받을 때는 물이 젖은 위치와 "
         "물 사용 시점, 번진 범위를 함께 기록하는 것이 도움이 됩니다.</p>"
         f"<h2>상담 전에 먼저 기록할 것</h2><ul>{checks}</ul>"
@@ -388,7 +395,7 @@ def write_rss(entries: list[dict]) -> None:
     items = []
     for item in latest:
         topic = TOPICS[item["topic"]]
-        title = f'{item["region"]} {item["keyword"]}, 현장에서 확인하는 순서'
+        title = item.get("headline") or f'{item["region"]} {item["keyword"]}, 현장에서 확인하는 순서'
         link = f'{SITE_URL}/columns/{item["slug"]}'
         pub_date = datetime.fromisoformat(item["publish_at"]).astimezone(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
         content = cdata(rss_content(item, topic))
@@ -437,7 +444,12 @@ def main() -> None:
     COLUMNS_DIR.mkdir(exist_ok=True)
     (COLUMNS_DIR / "index.html").write_text(index_html(live), encoding="utf-8")
     for item in live:
-        (COLUMNS_DIR / f'{item["slug"]}.html').write_text(article_html(item), encoding="utf-8")
+        path = COLUMNS_DIR / f'{item["slug"]}.html'
+        # Preserve the committed archive during the January 3 editorial handoff.
+        # A delayed, still-missing earlier page can be generated the usual way.
+        if path.exists() and datetime.fromisoformat(item["publish_at"]) < datetime.fromisoformat("2027-01-03T09:00:00+09:00"):
+            continue
+        path.write_text(article_html(item), encoding="utf-8")
     write_sitemap(live)
     write_rss(live)
     print(f"published {len(live)} of {len(entries)} scheduled columns")
